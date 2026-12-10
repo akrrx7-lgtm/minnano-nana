@@ -1,0 +1,71 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Njfe31g4Qq0Jzj2Dk1VvQyYau0O6XLEZldJ/im/9LkY=' https://challenges.cloudflare.com; style-src 'unsafe-inline'; img-src data:; connect-src https://uhvcqorftkyxolqxqlih.supabase.co; frame-src https://challenges.cloudflare.com; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>みんなのナナちゃん 管理者専用 RC04</title><style>
+*{box-sizing:border-box} [hidden]{display:none!important} :root{color-scheme:light;--ink:#24382f;--muted:#637568;--line:#dce5dd;--green:#316549;--bg:#f3f7f3}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,sans-serif}main{max-width:900px;margin:auto;padding:24px 16px 48px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}h1{font-size:24px;line-height:1.3;margin:0}h2{font-size:18px;margin:0 0 12px}p{margin:8px 0}small,.muted{color:var(--muted);font-size:13px}section{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin:12px 0}label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}input{font:inherit;padding:10px 12px;width:100%;border:1px solid #a7b9ad;border-radius:8px;background:white;color:var(--ink)}button{font:inherit;font-weight:600;border:1px solid var(--green);border-radius:8px;background:var(--green);color:white;padding:10px 16px;min-height:44px;cursor:pointer}button.secondary{background:white;color:var(--green)}button.danger{background:#9d3a35;border-color:#9d3a35}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #84af95;outline-offset:2px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.metric{background:var(--bg);border-radius:10px;padding:12px;min-width:0}.metric strong{display:block;font-size:24px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.notice{padding:12px;border-radius:8px;background:#e5eee6;overflow-wrap:anywhere}.notice.error{background:#f9e8e6;color:#8b2420}.bar{height:7px;background:#e4ebe5;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:#6a9b77}.metric .value{font-size:20px}#login{max-width:480px;margin:24px auto}#confirmDialog{width:min(440px,calc(100% - 32px));border:1px solid var(--line);border-radius:14px;padding:20px;color:var(--ink)}#confirmDialog::backdrop{background:#0006}a{color:var(--green)}@media(max-width:480px){main{padding:16px 10px}section{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:21px}.metric strong{font-size:21px}}
+</style></head><body><main><header><div><small>RC04 / ADMIN</small><h1>みんなのナナちゃん 管理室</h1></div><button id="logout" class="secondary" hidden>ログアウト</button></header><div id="message" class="notice" role="status" aria-live="polite">管理者アカウントでログインしてください。</div>
+<section id="login"><h2>管理者ログイン</h2><form id="loginForm"><label for="email">メールアドレス</label><input id="email" type="email" autocomplete="username" required><label for="password">パスワード</label><input id="password" type="password" autocomplete="current-password" required><div id="adminCaptcha"></div><p><button id="signIn" type="submit">ログイン</button></p></form><p class="muted">一般プレイヤーの名前ではログインできません。認証情報はこのページを閉じると破棄されます。管理者の初期登録はSupabaseで行います。</p></section>
+<div id="dashboard" hidden><details id="audit" hidden><summary>管理者操作履歴（最新30件）</summary><ul id="auditRows"></ul></details><section><div class="row" style="justify-content:space-between"><h2>利用状況</h2><button id="reload" class="secondary">更新</button></div><div id="stats" class="grid"></div><p id="updated" class="muted"></p></section><section><h2>ナナちゃんの状態（管理者のみ）</h2><div id="cat" class="grid"></div><p id="catUpdated" class="muted"></p><p class="muted">最後にサーバーに保存された状態です。閲覧による数値変更は行いません。</p></section><section><h2>メンテナンス</h2><p>現在：<strong id="maintenance">—</strong></p><p class="muted">ONにすると新規のお世話を停止し、待機予約を取り消します。実行中のお世話は完了します。</p><button id="toggleMaintenance" class="secondary" disabled>設定を切り替える</button></section><section><h2>プレイヤー利用停止・解除</h2><label for="player">対象プレイヤーの登録名（完全一致）</label><input id="player" maxlength="32" autocomplete="off" placeholder="登録名"><p class="row"><button id="suspend" class="danger">利用停止</button><button id="resume" class="secondary">利用停止を解除</button></p><p class="muted">名前を確認してから操作してください。データ削除は行いません。</p></section></div><p class="muted">管理者専用 / 一般公開用ゲームとは別ファイルです。<br>管理者アカウントは<a href="https://supabase.com/dashboard/project/uhvcqorftkyxolqxqlih/auth/users" target="_blank" rel="noopener noreferrer">Supabase Authentication</a>で管理してください。</p></main>
+<dialog id="confirmDialog"><h2>操作の確認</h2><p id="confirmText"></p><form method="dialog" class="row"><button value="no" class="secondary" autofocus>キャンセル</button><button value="yes" class="danger">実行する</button></form></dialog>
+<script>'use strict';
+const SERVER='https://uhvcqorftkyxolqxqlih.supabase.co', APIKEY='sb_publishable_9fE5InGfGNiweqBc43eyTw_DH7ofwMM';
+// Set the public Turnstile site key only when CAPTCHA is enabled in Supabase Auth.
+const TURNSTILE_SITE_KEY='0x4AAAAAAGqAdt-QMJjkZtih';
+let turnstileScript=null;
+async function renderCaptcha(mount,onToken){
+ if(!TURNSTILE_SITE_KEY)return;
+ if(!turnstileScript){
+  turnstileScript=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+   script.onload=()=>resolve();
+   script.onerror=()=>{script.remove();reject(Error('captcha_load'));};
+   document.head.append(script);
+  }).catch(e=>{turnstileScript=null;throw e;});
+ }
+ await turnstileScript;
+ if(!mount.isConnected)return;
+ window.turnstile.ready(()=>{
+  if(!mount.isConnected)return;
+  window.turnstile.render(mount,{sitekey:TURNSTILE_SITE_KEY,language:'ja',callback:onToken,
+   'expired-callback':()=>onToken(''),'error-callback':()=>{onToken('');}});
+ });
+}
+let adminCaptcha='';
+const $=id=>document.getElementById(id);let token=null,expiry=0,busy=false,overview=null,idleAt=0,epoch=0;const fmt=new Intl.NumberFormat('ja-JP');const dt=new Intl.DateTimeFormat('ja-JP',{dateStyle:'medium',timeStyle:'medium',timeZone:'Asia/Tokyo'});
+function message(s,error=false){$('message').textContent=s;$('message').classList.toggle('error',error)}
+function date(v){const d=new Date(v);return v&&Number.isFinite(+d)?dt.format(d)+' JST':'—'}
+function number(v){return typeof v==='number'&&Number.isFinite(v)?fmt.format(v):'—'}
+function buttons(){for(const id of ['signIn','reload','suspend','resume','toggleMaintenance'])$(id).disabled=busy||(id==='signIn'&&!!TURNSTILE_SITE_KEY&&!adminCaptcha)||(id!=='signIn'&&(!token||(id!=='reload'&&!overview)));}
+function clear(s='ログアウトしました。',error=false){epoch++;token=null;expiry=0;overview=null;busy=false;$('password').value='';$('player').value='';$('stats').replaceChildren();$('cat').replaceChildren();$('auditRows').replaceChildren();$('audit').hidden=true;$('dashboard').hidden=true;$('login').hidden=false;$('logout').hidden=true;buttons();message(s,error);if($('confirmDialog').open)$('confirmDialog').close('no')}
+function translate(e){const s=String(e.message||'');if(/ADMIN_REQUIRED/.test(s))return '管理者権限がありません。Supabaseで管理者登録を確認してください。';if(/captcha/i.test(s))return '認証チェックを確認してください。';if(/PLAYER_NOT_FOUND/.test(s))return '指定の登録名が見つかりません。';if(/ADMIN_PROTECTED/.test(s))return '管理者の利用停止はできません。';if(/invalid_credentials|Invalid login credentials/i.test(s))return 'メールアドレスまたはパスワードを確認してください。';if(/email_not_confirmed/i.test(s))return 'メールアドレスの確認が必要です。';if(/session expired|JWT expired|401/i.test(s))return '認証の有効期限が切れました。再ログインしてください。';return '通信または処理に失敗しました。接続を確認し、更新してください。'}
+async function post(path,body,auth=null){const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),12000);try{const headers={apikey:APIKEY,'Content-Type':'application/json'};if(auth)headers.Authorization='Bearer '+auth;const res=await fetch(SERVER+path,{method:'POST',headers,body:JSON.stringify(body),signal:ac.signal,cache:'no-store',credentials:'omit',redirect:'error'});const raw=await res.text();let data;try{data=raw?JSON.parse(raw):null}catch{throw Error('invalid response')};if(!res.ok)throw Error(res.status+' '+(data?.code||data?.error_code||'')+' '+(data?.message||data?.msg||data?.error_description||''));return data;}finally{clearTimeout(timer)}}
+function valid(){return token&&Date.now()<expiry&&Date.now()-idleAt<15*60*1000}
+async function rpc(name,args={}){if(!valid())throw Error('session expired');return post('/rest/v1/rpc/'+name,args,token)}
+function metric(label,val,bar=false){const el=document.createElement('div');el.className='metric';const l=document.createElement('small');l.textContent=label;const v=document.createElement('strong');v.textContent=val;el.append(l,v);if(bar){const b=document.createElement('div');b.className='bar';const i=document.createElement('i');i.style.width=Math.max(0,Math.min(100,Number(val)||0))+'%';b.append(i);el.append(b)}return el}
+function render(d){if(!d||typeof d.maintenance!=='boolean'||!d.cat)throw Error('invalid response');overview=d;const rows=[['登録プレイヤー',number(d.registered_players)+'人'],['本日の利用者',number(d.players_today)+'人'],['本日のプレイ回数',number(d.sessions_today)+'回'],['累計プレイ回数',number(d.sessions_total)+'回'],['累計プレイ時間',number(Math.floor(d.active_seconds_total/60))+'分'],['累計お世話回数',number(d.care_total)+'回'],['利用停止者',number(d.suspended_players)+'人']];$('stats').replaceChildren(...rows.map(r=>metric(...r)));$('cat').replaceChildren(...[['満腹度','fullness'],['ストレス度','stress'],['幸福度','happiness'],['清潔度','cleanliness'],['元気度','energy'],['退屈度','boredom'],['トイレ清潔度','toilet']].map(([l,k])=>metric(l,Number.isFinite(d.cat[k])?Math.round(d.cat[k]):'—',true)));const rowsHost=$('auditRows');
+ rowsHost.replaceChildren(...(d.recent_actions||[]).map(row=>{
+  const item=document.createElement('li');
+  let label='管理者操作';
+  if(row.action==='maintenance')label=row.detail?.enabled?'メンテナンス開始':'メンテナンス解除';
+  if(row.action==='suspension')label=(row.detail?.name||'')+'の利用'+(row.detail?.suspended?'停止':'再開');
+  item.textContent=date(row.at)+' '+label;
+  return item;
+ }));
+ $('audit').hidden=!Array.isArray(d.recent_actions);
+ $('updated').textContent='取得時刻：'+date(Date.now());$('catUpdated').textContent='猫の保存時刻：'+date(d.cat.updated_at);$('maintenance').textContent=d.maintenance?'ON（メンテナンス中）':'OFF（通常運用）';$('toggleMaintenance').textContent=d.maintenance?'メンテナンスを解除':'メンテナンスを開始';$('dashboard').hidden=false;$('login').hidden=true;$('logout').hidden=false;buttons()}
+async function run(task){if(busy)return;busy=true;buttons();const current=epoch;try{await task(current)}catch(e){if(current!==epoch)return;const msg=translate(e);if(/ADMIN_REQUIRED|session expired|JWT expired|401/.test(String(e.message)))clear(msg,true);else{overview=null;buttons();message(msg,true)}}finally{if(current===epoch){busy=false;buttons()}}}
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();if(busy)return;if(TURNSTILE_SITE_KEY&&!adminCaptcha)return;const email=$('email').value.trim(),password=$('password').value;$('password').value='';void run(async current=>{message('認証中…');const d=await post('/auth/v1/token?grant_type=password',{email,password,...(adminCaptcha?{gotrue_meta_security:{captcha_token:adminCaptcha}}:{})});if(current!==epoch)return;if(!d?.access_token)throw Error('invalid response');token=d.access_token;expiry=Date.now()+Math.min(3600,Number(d.expires_in)||3600)*1000;idleAt=Date.now();try{const a=await rpc('nana_admin_overview');if(current!==epoch)return;render(a);message('管理者としてログインしました。')}catch(e){if(current===epoch)clear(translate(e),true)}}).finally(resetAdminCaptcha)});
+$('reload').onclick=()=>void run(async current=>{const d=await rpc('nana_admin_overview');if(current===epoch){render(d);message('最新の情報を取得しました。')}});
+function confirmAction(text){const dlg=$('confirmDialog');$('confirmText').textContent=text;return new Promise(resolve=>{dlg.addEventListener('close',()=>resolve(dlg.returnValue==='yes'),{once:true});dlg.returnValue='no';dlg.showModal()})}
+async function change(name,args,description){if(busy||!valid()||!overview||$('confirmDialog').open)return;const current=epoch;if(!await confirmAction(description)||current!==epoch)return;void run(async g=>{await rpc(name,args);if(g!==epoch)return;message('操作を実行しました。最新状態を確認しています。');const d=await rpc('nana_admin_overview');if(g===epoch){render(d);message('操作完了。最新情報を取得しました。')}})}
+$('toggleMaintenance').onclick=()=>{if(!overview)return;const v=!overview.maintenance;void change('nana_admin_maintenance',{p_enabled:v},v?'メンテナンスを開始します。待機中のお世話予約は取り消されます。':'メンテナンスを解除し、通常運用に戻します。')};
+function suspension(v){const name=$('player').value.trim();if(!name||Array.from(name).length>8){message('1～8文字の登録名を入力してください。',true);return}void change('nana_admin_suspend',{p_name:name,p_suspended:v},'「'+name+'」の利用停止を'+(v?'実行':'解除')+'します。')}
+$('suspend').onclick=()=>suspension(true);$('resume').onclick=()=>suspension(false);
+$('logout').onclick=()=>{const old=token;clear();if(old)void post('/auth/v1/logout',{},old).catch(()=>{})};
+for(const ev of ['pointerdown','keydown'])document.addEventListener(ev,()=>{if(token){if(!valid())clear('認証期限切れのためログアウトしました。');else idleAt=Date.now()}},{capture:true});setInterval(()=>{if(token&&!valid())clear('認証期限切れのためログアウトしました。')},5000);function resetAdminCaptcha(){
+ if(!TURNSTILE_SITE_KEY)return;
+ adminCaptcha='';buttons();
+ try{window.turnstile?.reset($('adminCaptcha'));}catch{}
+}
+window.addEventListener('pagehide',()=>clear());
+buttons();
+if(TURNSTILE_SITE_KEY)void renderCaptcha($('adminCaptcha'),token=>{adminCaptcha=token;buttons();}).catch(()=>message('認証チェックを読み込めません。再読み込みしてください。',true));
+</script></body></html>
