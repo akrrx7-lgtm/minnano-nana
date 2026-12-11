@@ -1,7 +1,7 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Njfe31g4Qq0Jzj2Dk1VvQyYau0O6XLEZldJ/im/9LkY=' https://challenges.cloudflare.com; style-src 'unsafe-inline'; img-src data:; connect-src https://uhvcqorftkyxolqxqlih.supabase.co; frame-src https://challenges.cloudflare.com; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>みんなのナナちゃん 管理者専用 RC04</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Df48cVL/6tHEj/xqWTbnw8odivxpGJ23/3+XbHqtC38=' https://challenges.cloudflare.com; style-src 'unsafe-inline'; img-src data:; connect-src https://uhvcqorftkyxolqxqlih.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="strict-origin-when-cross-origin"><title>みんなのナナちゃん 管理者専用 RC04.1</title><style>
 *{box-sizing:border-box} [hidden]{display:none!important} :root{color-scheme:light;--ink:#24382f;--muted:#637568;--line:#dce5dd;--green:#316549;--bg:#f3f7f3}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,sans-serif}main{max-width:900px;margin:auto;padding:24px 16px 48px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}h1{font-size:24px;line-height:1.3;margin:0}h2{font-size:18px;margin:0 0 12px}p{margin:8px 0}small,.muted{color:var(--muted);font-size:13px}section{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin:12px 0}label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}input{font:inherit;padding:10px 12px;width:100%;border:1px solid #a7b9ad;border-radius:8px;background:white;color:var(--ink)}button{font:inherit;font-weight:600;border:1px solid var(--green);border-radius:8px;background:var(--green);color:white;padding:10px 16px;min-height:44px;cursor:pointer}button.secondary{background:white;color:var(--green)}button.danger{background:#9d3a35;border-color:#9d3a35}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #84af95;outline-offset:2px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.metric{background:var(--bg);border-radius:10px;padding:12px;min-width:0}.metric strong{display:block;font-size:24px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.notice{padding:12px;border-radius:8px;background:#e5eee6;overflow-wrap:anywhere}.notice.error{background:#f9e8e6;color:#8b2420}.bar{height:7px;background:#e4ebe5;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:#6a9b77}.metric .value{font-size:20px}#login{max-width:480px;margin:24px auto}#confirmDialog{width:min(440px,calc(100% - 32px));border:1px solid var(--line);border-radius:14px;padding:20px;color:var(--ink)}#confirmDialog::backdrop{background:#0006}a{color:var(--green)}@media(max-width:480px){main{padding:16px 10px}section{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:21px}.metric strong{font-size:21px}}
-</style></head><body><main><header><div><small>RC04 / ADMIN</small><h1>みんなのナナちゃん 管理室</h1></div><button id="logout" class="secondary" hidden>ログアウト</button></header><div id="message" class="notice" role="status" aria-live="polite">管理者アカウントでログインしてください。</div>
-<section id="login"><h2>管理者ログイン</h2><form id="loginForm"><label for="email">メールアドレス</label><input id="email" type="email" autocomplete="username" required><label for="password">パスワード</label><input id="password" type="password" autocomplete="current-password" required><div id="adminCaptcha"></div><p><button id="signIn" type="submit">ログイン</button></p></form><p class="muted">一般プレイヤーの名前ではログインできません。認証情報はこのページを閉じると破棄されます。管理者の初期登録はSupabaseで行います。</p></section>
+</style></head><body><main><header><div><small>RC04.1 / ADMIN</small><h1>みんなのナナちゃん 管理室</h1></div><button id="logout" class="secondary" hidden>ログアウト</button></header><div id="message" class="notice" role="status" aria-live="polite">管理者アカウントでログインしてください。</div>
+<section id="login"><h2>管理者ログイン</h2><form id="loginForm"><label for="email">メールアドレス</label><input id="email" type="email" autocomplete="username" required><label for="password">パスワード</label><input id="password" type="password" autocomplete="current-password" required><div id="adminCaptcha"></div><p id="captchaStatus" class="muted" role="status"></p><button type="button" id="captchaRetry">認証を再試行</button><p><button id="signIn" type="submit">ログイン</button></p></form><p class="muted">一般プレイヤーの名前ではログインできません。認証情報はこのページを閉じると破棄されます。管理者の初期登録はSupabaseで行います。</p></section>
 <div id="dashboard" hidden><details id="audit" hidden><summary>管理者操作履歴（最新30件）</summary><ul id="auditRows"></ul></details><section><div class="row" style="justify-content:space-between"><h2>利用状況</h2><button id="reload" class="secondary">更新</button></div><div id="stats" class="grid"></div><p id="updated" class="muted"></p></section><section><h2>ナナちゃんの状態（管理者のみ）</h2><div id="cat" class="grid"></div><p id="catUpdated" class="muted"></p><p class="muted">最後にサーバーに保存された状態です。閲覧による数値変更は行いません。</p></section><section><h2>メンテナンス</h2><p>現在：<strong id="maintenance">—</strong></p><p class="muted">ONにすると新規のお世話を停止し、待機予約を取り消します。実行中のお世話は完了します。</p><button id="toggleMaintenance" class="secondary" disabled>設定を切り替える</button></section><section><h2>プレイヤー利用停止・解除</h2><label for="player">対象プレイヤーの登録名（完全一致）</label><input id="player" maxlength="32" autocomplete="off" placeholder="登録名"><p class="row"><button id="suspend" class="danger">利用停止</button><button id="resume" class="secondary">利用停止を解除</button></p><p class="muted">名前を確認してから操作してください。データ削除は行いません。</p></section></div><p class="muted">管理者専用 / 一般公開用ゲームとは別ファイルです。<br>管理者アカウントは<a href="https://supabase.com/dashboard/project/uhvcqorftkyxolqxqlih/auth/users" target="_blank" rel="noopener noreferrer">Supabase Authentication</a>で管理してください。</p></main>
 <dialog id="confirmDialog"><h2>操作の確認</h2><p id="confirmText"></p><form method="dialog" class="row"><button value="no" class="secondary" autofocus>キャンセル</button><button value="yes" class="danger">実行する</button></form></dialog>
 <script>'use strict';
@@ -9,24 +9,36 @@ const SERVER='https://uhvcqorftkyxolqxqlih.supabase.co', APIKEY='sb_publishable_
 // Set the public Turnstile site key only when CAPTCHA is enabled in Supabase Auth.
 const TURNSTILE_SITE_KEY='0x4AAAAAAGqAdt-QMJjkZtih';
 let turnstileScript=null;
-async function renderCaptcha(mount,onToken){
- if(!TURNSTILE_SITE_KEY)return;
+const captchaWidgets=new WeakMap();
+function removeCaptcha(mount){const id=captchaWidgets.get(mount);if(id!==undefined){try{window.turnstile?.remove(id)}catch{}captchaWidgets.delete(mount);}}
+function loadTurnstile(){
+ if(window.turnstile?.render)return Promise.resolve();
  if(!turnstileScript){
   turnstileScript=new Promise((resolve,reject)=>{
-   const script=document.createElement('script');
-   script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-   script.onload=()=>resolve();
-   script.onerror=()=>{script.remove();reject(Error('captcha_load'));};
+   const script=document.createElement('script');let done=false;
+   const timer=setTimeout(()=>finish(Error('認証プログラムの応答がありません（30秒）')),30000);
+   function finish(e){if(done)return;done=true;clearTimeout(timer);if(e){script.remove();reject(e)}else resolve();}
+   window.onNanaTurnstileReady=()=>finish();
+   script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onNanaTurnstileReady&render=explicit';
+   script.async=true;
+   script.onerror=()=>finish(Error('認証プログラムの読み込み失敗（通信・ブラウザ設定）'));
    document.head.append(script);
-  }).catch(e=>{turnstileScript=null;throw e;});
+  }).catch(e=>{turnstileScript=null;throw e});
  }
- await turnstileScript;
- if(!mount.isConnected)return;
- window.turnstile.ready(()=>{
-  if(!mount.isConnected)return;
-  window.turnstile.render(mount,{sitekey:TURNSTILE_SITE_KEY,language:'ja',callback:onToken,
-   'expired-callback':()=>onToken(''),'error-callback':()=>{onToken('');}});
- });
+ return turnstileScript;
+}
+async function renderCaptcha(mount,onToken,onStatus=()=>{}){
+ if(!TURNSTILE_SITE_KEY)return;
+ removeCaptcha(mount);onToken('');onStatus('認証プログラムを読み込み中…');
+ await loadTurnstile();
+ if(!mount.isConnected||!mount.getClientRects().length)return;
+ onStatus('認証チェック中…');
+ const id=window.turnstile.render(mount,{sitekey:TURNSTILE_SITE_KEY,language:'ja',
+ callback:t=>{onToken(t);onStatus('認証チェック成功');},
+ 'expired-callback':()=>{onToken('');onStatus('認証期限切れ。再認証してください。');},
+ 'error-callback':code=>{onToken('');onStatus('認証エラー：'+String(code));return true;},
+ 'unsupported-callback':()=>{onToken('');onStatus('このブラウザは認証に対応していません。');}});
+ captchaWidgets.set(mount,id);
 }
 let adminCaptcha='';
 const $=id=>document.getElementById(id);let token=null,expiry=0,busy=false,overview=null,idleAt=0,epoch=0;const fmt=new Intl.NumberFormat('ja-JP');const dt=new Intl.DateTimeFormat('ja-JP',{dateStyle:'medium',timeStyle:'medium',timeZone:'Asia/Tokyo'});
@@ -60,12 +72,9 @@ $('toggleMaintenance').onclick=()=>{if(!overview)return;const v=!overview.mainte
 function suspension(v){const name=$('player').value.trim();if(!name||Array.from(name).length>8){message('1～8文字の登録名を入力してください。',true);return}void change('nana_admin_suspend',{p_name:name,p_suspended:v},'「'+name+'」の利用停止を'+(v?'実行':'解除')+'します。')}
 $('suspend').onclick=()=>suspension(true);$('resume').onclick=()=>suspension(false);
 $('logout').onclick=()=>{const old=token;clear();if(old)void post('/auth/v1/logout',{},old).catch(()=>{})};
-for(const ev of ['pointerdown','keydown'])document.addEventListener(ev,()=>{if(token){if(!valid())clear('認証期限切れのためログアウトしました。');else idleAt=Date.now()}},{capture:true});setInterval(()=>{if(token&&!valid())clear('認証期限切れのためログアウトしました。')},5000);function resetAdminCaptcha(){
- if(!TURNSTILE_SITE_KEY)return;
- adminCaptcha='';buttons();
- try{window.turnstile?.reset($('adminCaptcha'));}catch{}
-}
+for(const ev of ['pointerdown','keydown'])document.addEventListener(ev,()=>{if(token){if(!valid())clear('認証期限切れのためログアウトしました。');else idleAt=Date.now()}},{capture:true});setInterval(()=>{if(token&&!valid())clear('認証期限切れのためログアウトしました。')},5000);function startAdminCaptcha(){if(!TURNSTILE_SITE_KEY)return;const retry=$('captchaRetry');retry.disabled=true;void renderCaptcha($('adminCaptcha'),t=>{adminCaptcha=t;buttons();},status=>{$('captchaStatus').textContent=status;}).catch(e=>{$('captchaStatus').textContent=e.message;}).finally(()=>retry.disabled=false);}
+function resetAdminCaptcha(){if(!TURNSTILE_SITE_KEY)return;adminCaptcha='';buttons();const id=captchaWidgets.get($('adminCaptcha'));if(id!==undefined){try{window.turnstile.reset(id);return}catch{}}if(!$('login').hidden)startAdminCaptcha();}
+$('captchaRetry').onclick=startAdminCaptcha;
 window.addEventListener('pagehide',()=>clear());
-buttons();
-if(TURNSTILE_SITE_KEY)void renderCaptcha($('adminCaptcha'),token=>{adminCaptcha=token;buttons();}).catch(()=>message('認証チェックを読み込めません。再読み込みしてください。',true));
+buttons();startAdminCaptcha();
 </script></body></html>
