@@ -361,7 +361,7 @@ function initGA4(){try{
  window.gtag('config',GA4_ID,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:'https://akrrx7-lgtm.github.io/minnano-nana/',game_id:'minnano_nana'});
  const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+GA4_ID;document.head.append(tag);
  }catch{}}
-function gaGamePlay(){try{if(gaPlaySent||typeof window.gtag!=='function'||state.maintenance)return;window.gtag('event','game_play_minnano_nana',{send_to:GA4_ID,game_id:'minnano_nana'});gaPlaySent=true;}catch{}}
+function gaGamePlay(){try{if(gaPlaySent||typeof window.gtag!=='function'||state.maintenance)return;window.gtag('event','game_play_minnano_nana',{send_to:GA4_ID,game_id:'minnano_nana'});;try{if(location.protocol==='https:'&&location.hostname==='akrrx7-lgtm.github.io'&&!window['ga-disable-G-PD1WJ5QZM0'])window.gtag('event','els_game_play',{send_to:GA4_ID,game_name:"みんなのナナちゃん",game_id:"minnano_nana",game_category:"メインゲーム",play_action:'start'})}catch(_){}gaPlaySent=true;}catch{}}
 initGA4();
 async function recordPlay(){if(playBusy||!connectionOK||document.hidden||Date.now()-lastPlay<30000)return;playBusy=true;try{const result=await rpc('nana_record_play',{p_session:playId});lastPlay=Date.now();if(result?.recorded===true)gaGamePlay()}catch{}finally{playBusy=false}}
 async function submit(who,id,retry=false){
